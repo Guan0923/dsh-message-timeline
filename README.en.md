@@ -4,6 +4,9 @@ English | [中文](README.md)
 
 A per-session user-message timeline plugin for the DeepSeek Harness Web GUI: a vertical tick strip at the left edge of the conversation column showing the most recent 30 user messages, with hover previews (time + full content) and click-to-jump navigation.
 
+<img width="413" height="198" alt="image" src="https://github.com/user-attachments/assets/e1a9d6e6-6fc4-4af9-bc82-70073c9556a1" />
+
+
 ## Features
 
 - **Complete history, unaffected by window truncation**: a Host-side fold over the **complete durable log** through the Harness session-projection seam — when the chat view only materializes the recent window, older user messages still appear in the timeline.
