@@ -1,7 +1,7 @@
 {
   "name": "dsh-message-timeline",
   "description": "Per-session user-message timeline for the DeepSeek Harness Web GUI: a left-edge tick strip covering the complete durable log, with hover previews and jump-to-message navigation",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "author": "Guan0923",
   "repository": {

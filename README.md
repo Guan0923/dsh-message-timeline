@@ -20,7 +20,7 @@ DeepSeek Harness Web 界面的**会话用户消息时间轴**插件：在会话�
 
 前置条件：deepseek-harness 源码检出（含 Web GUI）、Node `^22.19 || >=24`、pnpm。
 
-### 方式 A：作为工作区包部署（推荐，已验证）
+### 方式 A：作为工作区包部署
 
 1. 将本目录放入 harness 检出：`packages/client/ui-message-timeline`（本目录与仓库内集成布局一致，可直接整体覆盖同步）。
 2. 确认注册面（若部署的是已集成该插件的仓库版本则已具备）：
@@ -35,7 +35,7 @@ DeepSeek Harness Web 界面的**会话用户消息时间轴**插件：在会话�
    ```
 4. 重启 Web 服务：`pnpm dsh web`，打开 `http://127.0.0.1:3080`。
 
-### 方式 B：作为 npm 包安装（发布后，推荐用于已有部署）
+### 方式 B：作为 npm 包安装
 
 1. 在 harness 检出根安装（npm 与 pnpm 均可；pnpm 工作区建议用 pnpm）：
    ```sh
