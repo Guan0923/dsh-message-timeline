@@ -6,7 +6,7 @@
   "author": "Guan0923",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Guan0923/DSH-Message-Timeline.git"
+    "url": "git+https://github.com/Guan0923/dsh-message-timeline.git"
   },
   "type": "module",
   "main": "lib/index.js",
