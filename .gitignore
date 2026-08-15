@@ -1,0 +1,10 @@
+node_modules/
+lib/
+coverage/
+dist/
+*.tsbuildinfo
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.local

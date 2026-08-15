@@ -1,0 +1,65 @@
+.strip {
+  position: absolute;
+  width: 46px;
+  display: block;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.row {
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 4px;
+  cursor: pointer;
+}
+
+.tick {
+  width: 18px;
+  height: 3px;
+  border-radius: 1.5px;
+  background: rgba(50, 50, 50, 0.55);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  transition: background 120ms ease, width 120ms ease;
+}
+
+.tip {
+  position: absolute;
+  left: calc(100% + 10px);
+  width: 340px;
+  box-sizing: border-box;
+  background: var(--dsw-alias-bg-overlay);
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  padding: 10px 12px;
+  overflow-y: auto;
+  z-index: 2;
+}
+
+.tipTime {
+  font-size: 12px;
+  color: var(--dsw-alias-label-secondary);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 6px;
+}
+
+.tipText {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--dsw-alias-label-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@keyframes hitPulse {
+  0% { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 4px; }
+  100% { outline: 2px solid transparent; outline-offset: 4px; }
+}
+
+.hit {
+  animation: hitPulse 1.2s ease-out;
+  border-radius: 8px;
+}
