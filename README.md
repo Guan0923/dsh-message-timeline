@@ -35,13 +35,15 @@ DeepSeek Harness Web 界面的**会话用户消息时间轴**插件：在会话�
    ```
 4. 重启 Web 服务：`pnpm dsh web`，打开 `http://127.0.0.1:3080`。
 
-### 方式 B：作为包安装（发布后）
+### 方式 B：作为 npm 包安装（发布后，推荐用于已有部署）
 
-1. 在 harness 检出根安装：
+1. 在 harness 检出根安装（npm 与 pnpm 均可；pnpm 工作区建议用 pnpm）：
    ```sh
-   pnpm add dsh-message-timeline
-   # 或：pnpm add git+https://github.com/Guan0923/dsh-message-timeline.git
+   npm install dsh-message-timeline
+   # 或（pnpm 工作区）：pnpm add dsh-message-timeline
+   # 或（GitHub 直装）：npm install git+https://github.com/Guan0923/dsh-message-timeline.git
    ```
+   > 安装时 npm 会提示 `@deepseek-ai/*` peer 依赖未满足——这些包未在 npm 发布，由 harness 检出提供，属预期现象。
 2. 在 Web 表面配置（bundle 的 `packages/bundle/web-app/cordis.patch.yml`，或 `--patch` 覆盖层）增加插件行：
    ```yaml
    - insert:
@@ -49,6 +51,17 @@ DeepSeek Harness Web 界面的**会话用户消息时间轴**插件：在会话�
          name: 'dsh-message-timeline'
    ```
 3. 重启 `pnpm dsh web`。
+
+### 发布到 npm（维护者）
+
+```sh
+# 1. 在 deepseek-harness 检出内构建 lib 产物（依赖未发布的 @deepseek-ai/* 工作区包）：
+pnpm --filter dsh-message-timeline run bundle
+# 2. 将构建出的 lib/ 目录同步到本独立项目（npm 发布以 files 字段为准，.gitignore 不影响发布）：
+#    （从检出 packages/client/ui-message-timeline/lib 复制到本项目 lib/）
+# 3. 发布：
+npm publish
+```
 
 ### 使用
 

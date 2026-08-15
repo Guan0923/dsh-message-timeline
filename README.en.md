@@ -35,13 +35,15 @@ Prerequisites: a deepseek-harness source checkout (with the Web GUI), Node `^22.
    ```
 4. Restart the Web server: `pnpm dsh web`, then open `http://127.0.0.1:3080`.
 
-### Option B: install as a package (after publishing)
+### Option B: install as an npm package (after publishing, recommended for existing deployments)
 
-1. Install from the harness checkout root:
+1. Install from the harness checkout root (npm or pnpm both work; pnpm workspaces should use pnpm):
    ```sh
-   pnpm add dsh-message-timeline
-   # or: pnpm add git+https://github.com/Guan0923/dsh-message-timeline.git
+   npm install dsh-message-timeline
+   # or (pnpm workspace): pnpm add dsh-message-timeline
+   # or (direct from GitHub): npm install git+https://github.com/Guan0923/dsh-message-timeline.git
    ```
+   > npm will warn about unmet `@deepseek-ai/*` peer dependencies — those packages are not published to npm and are provided by the harness checkout; the warning is expected.
 2. Add a plugin row to the Web surface configuration (`packages/bundle/web-app/cordis.patch.yml`, or a `--patch` overlay):
    ```yaml
    - insert:
@@ -49,6 +51,19 @@ Prerequisites: a deepseek-harness source checkout (with the Web GUI), Node `^22.
          name: 'dsh-message-timeline'
    ```
 3. Restart `pnpm dsh web`.
+
+### Publishing to npm (maintainers)
+
+```sh
+# 1. Build the lib artifacts inside a deepseek-harness checkout (they depend on
+#    unpublished @deepseek-ai/* workspace packages):
+pnpm --filter dsh-message-timeline run bundle
+# 2. Sync the built lib/ directory into this standalone project (npm publish
+#    follows the `files` field; .gitignore does not affect publishing):
+#    (copy from <checkout>/packages/client/ui-message-timeline/lib to ./lib)
+# 3. Publish:
+npm publish
+```
 
 ### Usage
 
