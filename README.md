@@ -43,7 +43,7 @@ DeepSeek Harness Web 界面的**会话用户消息时间轴**插件：在会话�
    # 或（pnpm 工作区）：pnpm add dsh-message-timeline
    # 或（GitHub 直装）：npm install git+https://github.com/Guan0923/dsh-message-timeline.git
    ```
-   > 安装时 npm 会提示 `@deepseek-ai/*` peer 依赖未满足——这些包未在 npm 发布，由 harness 检出提供，属预期现象。
+   > `@deepseek-ai/*` 与 cordis peer 依赖标记为 **optional**：它们未在 npm 发布，由 harness 检出提供，因此安装开箱即成功；在 harness 检出之外安装仅获得包文件，实际运行需要 harness 环境。
 2. 在 Web 表面配置（bundle 的 `packages/bundle/web-app/cordis.patch.yml`，或 `--patch` 覆盖层）增加插件行：
    ```yaml
    - insert:

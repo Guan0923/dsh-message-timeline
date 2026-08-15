@@ -43,7 +43,7 @@ Prerequisites: a deepseek-harness source checkout (with the Web GUI), Node `^22.
    # or (pnpm workspace): pnpm add dsh-message-timeline
    # or (direct from GitHub): npm install git+https://github.com/Guan0923/dsh-message-timeline.git
    ```
-   > npm will warn about unmet `@deepseek-ai/*` peer dependencies — those packages are not published to npm and are provided by the harness checkout; the warning is expected.
+   > The `@deepseek-ai/*` and cordis peer dependencies are marked **optional**: they are not published to npm and are provided by the harness checkout, so installation succeeds out of the box; installing outside a harness checkout only obtains the package files — running requires the harness environment.
 2. Add a plugin row to the Web surface configuration (`packages/bundle/web-app/cordis.patch.yml`, or a `--patch` overlay):
    ```yaml
    - insert:
